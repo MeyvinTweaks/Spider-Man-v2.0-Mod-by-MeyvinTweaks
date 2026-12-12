@@ -322,6 +322,7 @@ start:
                 WAIT 500
                 CLEO_CALL GUI_Pulse_Reset 0
                 //CLEO_CALL freezeGame 0 (1)
+                CLEO_CALL suitUnlock 0
                 GOTO show_menu
 
             ENDIF
@@ -455,7 +456,6 @@ CONST_INT iPanel_hud_settings 1
 
 //---+------------------------- CONTROL SCRIPT--------------------------
 show_menu:
-    CLEO_CALL suitUnlock 0
     GOSUB drawItems
     SWITCH iPanel
         CASE idOptions_l
@@ -1175,12 +1175,10 @@ show_menu:
                     ENDIF
                     BREAK
             ENDSWITCH
-
             BREAK 
 
         CASE idVersionInfo_l
             BREAK
-
     ENDSWITCH
 
     //Move
