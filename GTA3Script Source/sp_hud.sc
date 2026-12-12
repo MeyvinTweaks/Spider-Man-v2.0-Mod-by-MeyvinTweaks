@@ -128,46 +128,51 @@ main_loop:
 
                         CLEO_CALL getHudRadar 0 (iTempVar3)
                         IF iTempVar3 = 1    //1:true 0: false
-                            CLEO_CALL getCurrentAspectRatio 0 (iTempVar)
-                            SWITCH iTempVar // id:1 -16:9 | 2: -4:3 |3: - 16:10 |4: 5/4
-                                CASE 1  //16:9
-                                    CLEO_CALL setRadarPostion 0 800.0 85.0 125.0 70.0   //Left|Top|Width|Height
+                            IF IS_ON_SCRIPTED_CUTSCENE  // checks if the "widescreen" mode is active
+                            OR IS_ON_CUTSCENE  
+                                USE_TEXT_COMMANDS FALSE
+                            ELSE                       
+                                CLEO_CALL getCurrentAspectRatio 0 (iTempVar)
+                                SWITCH iTempVar // id:1 -16:9 | 2: -4:3 |3: - 16:10 |4: 5/4
+                                    CASE 1  //16:9
+                                        CLEO_CALL setRadarPostion 0 800.0 85.0 125.0 70.0   //Left|Top|Width|Height
 
-                                    GET_FIXED_XY_ASPECT_RATIO (151.0 155.0) (sx sy)
-                                    USE_TEXT_COMMANDS FALSE
-                                    DRAW_SPRITE idSRadar (569.0 397.0) (sx sy) (255 255 255 255)               //Radar HUD                         
-                                    BREAK
-                                CASE 2  //4:3
-                                    CLEO_CALL setRadarPostion 0 575.0 85.0 125.0 70.0   //Left|Top|Width|Height
+                                        GET_FIXED_XY_ASPECT_RATIO (151.0 155.0) (sx sy)
+                                        USE_TEXT_COMMANDS FALSE
+                                        DRAW_SPRITE idSRadar (569.0 397.0) (sx sy) (255 255 255 255)               //Radar HUD                         
+                                        BREAK
+                                    CASE 2  //4:3
+                                        CLEO_CALL setRadarPostion 0 575.0 85.0 125.0 70.0   //Left|Top|Width|Height
 
-                                    GET_FIXED_XY_ASPECT_RATIO (151.0 155.0) (sx sy)
-                                    USE_TEXT_COMMANDS FALSE
-                                    DRAW_SPRITE idSRadar (561.3 397.0) (sx sy) (255 255 255 255)               //Radar HUD                     
-                                    BREAK
-                                CASE 3  //16:10
-                                    CLEO_CALL setRadarPostion 0 725.0 85.0 125.0 70.0   //Left|Top|Width|Height
+                                        GET_FIXED_XY_ASPECT_RATIO (151.0 155.0) (sx sy)
+                                        USE_TEXT_COMMANDS FALSE
+                                        DRAW_SPRITE idSRadar (561.3 397.0) (sx sy) (255 255 255 255)               //Radar HUD                     
+                                        BREAK
+                                    CASE 3  //16:10
+                                        CLEO_CALL setRadarPostion 0 725.0 85.0 125.0 70.0   //Left|Top|Width|Height
 
-                                    GET_FIXED_XY_ASPECT_RATIO (151.0 155.0) (sx sy)
-                                    USE_TEXT_COMMANDS FALSE
-                                    DRAW_SPRITE idSRadar (577.5 397.0) (sx sy) (255 255 255 255)               //Radar HUD                            
-                                    BREAK
-                                CASE 4  //5/4
-                                    CLEO_CALL setRadarPostion 0 525.0 85.0 125.0 70.0   //Left|Top|Width|Height
+                                        GET_FIXED_XY_ASPECT_RATIO (151.0 155.0) (sx sy)
+                                        USE_TEXT_COMMANDS FALSE
+                                        DRAW_SPRITE idSRadar (577.5 397.0) (sx sy) (255 255 255 255)               //Radar HUD                            
+                                        BREAK
+                                    CASE 4  //5/4
+                                        CLEO_CALL setRadarPostion 0 525.0 85.0 125.0 70.0   //Left|Top|Width|Height
 
-                                    GET_FIXED_XY_ASPECT_RATIO (152.0 155.0) (sx sy)
-                                    USE_TEXT_COMMANDS FALSE
-                                    DRAW_SPRITE idSRadar (552.0 397.0) (sx sy) (255 255 255 255)               //Radar HUD                       
-                                    BREAK
-                                DEFAULT
-                                    //This new line will make screens 1366x768 (16:8.9956076) compatible
-                                    CLEO_CALL setRadarPostion 0 800.0 85.0 125.0 70.0   //Left|Top|Width|Height
+                                        GET_FIXED_XY_ASPECT_RATIO (152.0 155.0) (sx sy)
+                                        USE_TEXT_COMMANDS FALSE
+                                        DRAW_SPRITE idSRadar (552.0 397.0) (sx sy) (255 255 255 255)               //Radar HUD                       
+                                        BREAK
+                                    DEFAULT
+                                        //This new line will make screens 1366x768 (16:8.9956076) compatible
+                                        CLEO_CALL setRadarPostion 0 800.0 85.0 125.0 70.0   //Left|Top|Width|Height
 
-                                    GET_FIXED_XY_ASPECT_RATIO (150.0 155.0) (sx sy)
-                                    USE_TEXT_COMMANDS FALSE
-                                    DRAW_SPRITE idSRadar (569.0 397.0) (sx sy) (255 255 255 255)               //Radar HUD                       
-                                    BREAK
-                            ENDSWITCH
-                            //PRINT_FORMATTED_NOW "Aspect Ratio: %i" 1000 iTempVar
+                                        GET_FIXED_XY_ASPECT_RATIO (150.0 155.0) (sx sy)
+                                        USE_TEXT_COMMANDS FALSE
+                                        DRAW_SPRITE idSRadar (569.0 397.0) (sx sy) (255 255 255 255)               //Radar HUD                       
+                                        BREAK
+                                ENDSWITCH
+                                //PRINT_FORMATTED_NOW "Aspect Ratio: %i" 1000 iTempVar
+                            ENDIF
                         ELSE
                             CLEO_CALL setRadarPostion 0 40.0 104.0 94.0 76.0   //Left|Top|Width|Height  ||Default
                             DISPLAY_RADAR FALSE
