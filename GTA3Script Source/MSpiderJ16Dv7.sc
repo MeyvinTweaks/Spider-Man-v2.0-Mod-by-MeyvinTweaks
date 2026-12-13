@@ -1,6 +1,6 @@
 // by J16D
 // Main Menu
-// Spider-Man Mod for GTA SA c.2018 - 2022
+// Spider-Man Mod for GTA SA c.2018 - 2027
 // Fixes by Meyvin Tweaks
 // Original Shine GUI by Junior_Djjr
 // Official Page: https://forum.mixmods.com.br/f16-utilidades/t694-shine-gui-crie-interfaces-personalizadas
@@ -492,6 +492,7 @@ show_menu:
                         CLEO_CALL play_SFX_Menu 0 8  // ID:0-Sound Back || ID:4-Sound Move-UP || ID:8-Sound Move-Matrix || ID:12-Sound Success   
                         WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                             GOSUB drawItems
+                            BREAK
                         ENDWHILE
                     ENDIF
                     //Force Quit
@@ -588,6 +589,7 @@ show_menu:
                         CLEO_CALL play_SFX_Menu 0 8  // ID:0-Sound Back || ID:4-Sound Move-UP || ID:8-Sound Move-Matrix || ID:12-Sound Success   
                         WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                             GOSUB drawItems
+                            BREAK
                         ENDWHILE
                     ENDIF
                     BREAK
@@ -619,6 +621,7 @@ show_menu:
                         CLEO_CALL play_SFX_Menu 0 8  // ID:0-Sound Back || ID:4-Sound Move-UP || ID:8-Sound Move-Matrix || ID:12-Sound Success   
                         WHILE IS_BUTTON_PRESSED PAD1 DPADRIGHT            // ~k~~CONVERSATION_YES~
                             GOSUB drawItems
+                            BREAK
                         ENDWHILE
                     ENDIF
                     //Force Quit
@@ -699,6 +702,7 @@ show_menu:
                             CLEO_CALL play_SFX_Menu 0 0  // ID:0-Sound Back || ID:4-Sound Move-UP || ID:8-Sound Move-Matrix || ID:12-Sound Success   
                             WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                 GOSUB drawItems
+                                BREAK
                             ENDWHILE
                             iSetCamera = TRUE
                         ENDIF
@@ -715,6 +719,7 @@ show_menu:
                     IF iTempVar = 1 // OFF                
                         CLEO_CALL GetDataJoystickMatrix5x5 0 (5 1 iActiveCol) (7 0 iActiveRow) (iActiveCol iActiveRow)
                         IF IS_BUTTON_JUST_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
+                        AND NOT idTexture = idSuitUnknown_l
                             CLEO_CALL play_SFX_Menu 0 12  // ID:0-Sound Back || ID:4-Sound Move-UP || ID:8-Sound Move-Matrix || ID:12-Sound Success                        
                             GOSUB setSkin
                             GOSUB setWalkstyle
@@ -743,6 +748,7 @@ show_menu:
                             //ENDIF
                             WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                 GOSUB drawItems
+                                BREAK
                             ENDWHILE
                             iSetCamera = TRUE
                         ENDIF  
@@ -776,6 +782,7 @@ show_menu:
                                     //ENDIF
                                     WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                         GOSUB drawItems
+                                        BREAK
                                     ENDWHILE
                                     iSetCamera = TRUE
                                 ENDIF   
@@ -792,6 +799,7 @@ show_menu:
                                         //ENDIF
                                         WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                             GOSUB drawItems
+                                            BREAK
                                         ENDWHILE
                                         iSetCamera = TRUE
                                     ENDIF                     
@@ -808,6 +816,7 @@ show_menu:
                                             //ENDIF
                                             WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                                 GOSUB drawItems
+                                                BREAK
                                             ENDWHILE
                                             iSetCamera = TRUE
                                         ENDIF                           
@@ -824,6 +833,7 @@ show_menu:
                                                 //ENDIF
                                                 WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                                     GOSUB drawItems
+                                                    BREAK
                                                 ENDWHILE
                                                 iSetCamera = TRUE
                                             ENDIF 
@@ -840,6 +850,7 @@ show_menu:
                                                     //ENDIF
                                                     WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                                         GOSUB drawItems
+                                                        BREAK
                                                     ENDWHILE
                                                     iSetCamera = TRUE
                                                 ENDIF 
@@ -856,6 +867,7 @@ show_menu:
                                                         //ENDIF
                                                         WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                                             GOSUB drawItems
+                                                            BREAK
                                                         ENDWHILE
                                                         iSetCamera = TRUE
                                                     ENDIF 
@@ -872,6 +884,7 @@ show_menu:
                                                             //ENDIF
                                                             WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                                                 GOSUB drawItems
+                                                                BREAK
                                                             ENDWHILE
                                                             iSetCamera = TRUE
                                                         ENDIF 
@@ -888,6 +901,7 @@ show_menu:
                                                                 //ENDIF
                                                                 WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                                                     GOSUB drawItems
+                                                                    BREAK
                                                                 ENDWHILE
                                                                 iSetCamera = TRUE
                                                             ENDIF  
@@ -904,6 +918,7 @@ show_menu:
                                                                     //ENDIF
                                                                     WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                                                         GOSUB drawItems
+                                                                        BREAK
                                                                     ENDWHILE
                                                                     iSetCamera = TRUE
                                                                 ENDIF  
@@ -920,6 +935,7 @@ show_menu:
                                                                         //ENDIF
                                                                         WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                                                             GOSUB drawItems
+                                                                            BREAK
                                                                         ENDWHILE
                                                                         iSetCamera = TRUE
                                                                     ENDIF      
@@ -936,6 +952,7 @@ show_menu:
                                                                             //ENDIF
                                                                             WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                                                                 GOSUB drawItems
+                                                                                BREAK
                                                                             ENDWHILE
                                                                             iSetCamera = TRUE
                                                                         ENDIF
@@ -952,6 +969,7 @@ show_menu:
                                                                                 //ENDIF
                                                                                 WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                                                                     GOSUB drawItems
+                                                                                    BREAK
                                                                                 ENDWHILE
                                                                                 iSetCamera = TRUE
                                                                             ENDIF  
@@ -969,6 +987,7 @@ show_menu:
                                                                                     //ENDIF
                                                                                     WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                                                                         GOSUB drawItems
+                                                                                        BREAK
                                                                                     ENDWHILE
                                                                                     iSetCamera = TRUE
                                                                                 ENDIF
@@ -986,6 +1005,7 @@ show_menu:
                                                                                         //ENDIF
                                                                                         WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                                                                                             GOSUB drawItems
+                                                                                            BREAK
                                                                                         ENDWHILE
                                                                                         iSetCamera = TRUE
                                                                                     ENDIF        
@@ -1043,6 +1063,7 @@ show_menu:
 
                         WHILE IS_BUTTON_PRESSED PAD1 CROSS            // ~k~~PED_SPRINT~
                             GOSUB drawItems
+                            BREAK
                         ENDWHILE
                         iSetCamera = TRUE
                     ENDIF
@@ -1134,6 +1155,7 @@ show_menu:
                         CLEO_CALL play_SFX_Menu 0 8  // ID:0-Sound Back || ID:4-Sound Move-UP || ID:8-Sound Move-Matrix || ID:12-Sound Success   
                         WHILE IS_BUTTON_PRESSED PAD1 DPADRIGHT            // ~k~~CONVERSATION_YES~
                             GOSUB drawItems
+                            BREAK
                         ENDWHILE
                     ENDIF
                     //Force Quit
@@ -1150,6 +1172,7 @@ show_menu:
                         CLEO_CALL play_SFX_Menu 0 0  // ID:0-Sound Back || ID:4-Sound Move-UP || ID:8-Sound Move-Matrix || ID:12-Sound Success   
                         WHILE IS_BUTTON_PRESSED PAD1 CIRCLE           // ~k~~PED_FIREWEAPON~  
                             GOSUB drawItems
+                            BREAK
                         ENDWHILE
                     ENDIF
                     BREAK
@@ -1161,17 +1184,19 @@ show_menu:
     ENDSWITCH
 
     //Move
-    IF IS_BUTTON_PRESSED PAD1 LEFTSHOULDER2 // PED_CYCLE_WEAPON_LEFT
+    IF IS_BUTTON_JUST_PRESSED PAD1 LEFTSHOULDER2 // PED_CYCLE_WEAPON_LEFT
+    AND NOT iPanel = 1
         iPanel --
         CLEO_CALL GUI_Pulse_Reset 0
         GOSUB reset_panel_parameters
         CLEO_CALL play_SFX_Menu 0 4  // ID:0-Sound Back || ID:4-Sound Move-UP || ID:8-Sound Move-Matrix || ID:12-Sound Success     
     ENDIF
-    IF IS_BUTTON_PRESSED PAD1 RIGHTSHOULDER2    //PED_CYCLE_WEAPON_RIGHT
+    IF IS_BUTTON_JUST_PRESSED PAD1 RIGHTSHOULDER2    //PED_CYCLE_WEAPON_RIGHT
+    AND NOT iPanel = 7
         iPanel ++
         CLEO_CALL GUI_Pulse_Reset 0
         GOSUB reset_panel_parameters
-        CLEO_CALL play_SFX_Menu 0 4  // ID:0-Sound Back || ID:4-Sound Move-UP || ID:8-Sound Move-Matrix || ID:12-Sound Success   
+        CLEO_CALL play_SFX_Menu 0 4  // ID:0-Sound Back || ID:4-Sound Move-UP || ID:8-Sound Move-Matrix || ID:12-Sound Success        
     ENDIF
     CLAMP_INT iPanel 1 7 (iPanel)
     // Finalize update
@@ -1182,8 +1207,8 @@ show_menu:
     //Delay key_pressed
     timera = 0
     WHILE TRUE
-        IF IS_BUTTON_PRESSED 0 LEFTSHOULDER2    //PED_CYCLE_WEAPON_LEFT
-        OR IS_BUTTON_PRESSED 0 RIGHTSHOULDER2   //PED_CYCLE_WEAPON_RIGHT
+        IF IS_BUTTON_JUST_PRESSED 0 LEFTSHOULDER2    //PED_CYCLE_WEAPON_LEFT
+        OR IS_BUTTON_JUST_PRESSED 0 RIGHTSHOULDER2   //PED_CYCLE_WEAPON_RIGHT
         OR IS_BUTTON_PRESSED 0 LEFTSTICKX   //LEFT/RIGHT      
         OR IS_BUTTON_PRESSED 0 LEFTSTICKY   //FORWARD/BACKWARD
             IF 300 > timera  //70
