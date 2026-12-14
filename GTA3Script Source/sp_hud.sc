@@ -205,7 +205,6 @@ main_loop:
                                     GOSUB drawArmourBarDisplay
                                 ENDIF
                                 IF GOSUB are_wanted_stars_enabled
-                                    PRINT_FORMATTED_NOW "Enabled" 1000
                                     GOSUB drawWantedStarDisplay
                                 ENDIF
                                 IF GOSUB is_any_hud_option_enabled                            
