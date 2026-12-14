@@ -205,15 +205,16 @@ main_loop:
                                     GOSUB drawArmourBarDisplay
                                 ENDIF
                                 IF GOSUB are_wanted_stars_enabled
+                                    PRINT_FORMATTED_NOW "Enabled" 1000
                                     GOSUB drawWantedStarDisplay
                                 ENDIF
                                 IF GOSUB is_any_hud_option_enabled                            
                                     DISPLAY_HUD FALSE
                                 ELSE
                                     DISPLAY_HUD TRUE
-                                ENDIF
+                                ENDIF                                       
                                 //GOSUB drawHitCounter                                   
-                            ENDIF
+                            ENDIF                     
                         ENDIF            
 
                         IF isInMainMenu = 1     //1:true 0: false
@@ -1140,7 +1141,7 @@ CLEO_RETURN 0
 //CLEO_CALL getHudWantedLevel 0 (var)
 getHudWantedLevel:
     LVAR_INT pActiveItem
-    GET_LABEL_POINTER GUI_Memory_hud_armour_item (pActiveItem)
+    GET_LABEL_POINTER GUI_Memory_hud_wanted_level_item (pActiveItem)
     READ_MEMORY (pActiveItem) 4 FALSE (pActiveItem)  
 CLEO_RETURN 0 pActiveItem
 }
